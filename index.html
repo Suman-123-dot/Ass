@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Doe - Resume & Portfolio</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #667eea;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 80px auto 0;
+            padding: 2rem;
+        }
+
+        .page {
+            display: none;
+            background: white;
+            border-radius: 10px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeIn 0.5s;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Page */
+        .hero {
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .hero h2 {
+            font-size: 1.5rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-buttons {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Resume Page */
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .experience-item, .education-item {
+            margin-bottom: 1.5rem;
+            padding-left: 1rem;
+            border-left: 3px solid #e0e0e0;
+        }
+
+        .experience-item h3, .education-item h3 {
+            color: #333;
+            font-size: 1.3rem;
+        }
+
+        .experience-item .company, .education-item .institution {
+            color: #667eea;
+            font-weight: 600;
+            margin: 0.3rem 0;
+        }
+
+        .experience-item .date, .education-item .date {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .skill-category h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: #f0f0f0;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+        /* Bio-data Page */
+        .bio-table {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .bio-table tr {
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .bio-table td {
+            padding: 1rem;
+        }
+
+        .bio-table td:first-child {
+            font-weight: 600;
+            color: #667eea;
+            width: 200px;
+        }
+
+        /* Contact Page */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-info {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        .contact-info h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">SB</div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#resume" class="nav-link">Resume</a></li>
+                <li><a href="#biodata" class="nav-link">Bio-data</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <div class="hero">
+                <div class="profile-img">SB</div>
+                <h1>Suman B C</h1>
+                <h2>Full Stack Developer</h2>
+                <p>Passionate about creating elegant solutions to complex problems. Experienced in web development, cloud architecture, and team leadership with 5+ years in the industry.</p>
+                <div class="cta-buttons">
+                    <a href="#resume" class="btn btn-primary nav-link">View Resume</a>
+                    <a href="#contact" class="btn btn-secondary nav-link">Get in Touch</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resume Page -->
+        <div id="resume" class="page">
+            <h1 style="text-align: center; margin-bottom: 2rem;">Professional Resume</h1>
+            
+            <div class="section">
+                <h2>Work Experience</h2>
+                <div class="experience-item">
+                    <h3>Senior Full Stack Developer</h3>
+                    <div class="company">Tech Solutions Inc.</div>
+                    <div class="date">January 2021 - Present</div>
+                    <p>Lead development of enterprise web applications using React, Node.js, and AWS. Mentor junior developers and conduct code reviews. Implemented CI/CD pipelines reducing deployment time by 60%.</p>
+                </div>
+                <div class="experience-item">
+                    <h3>Full Stack Developer</h3>
+                    <div class="company">Digital Innovations Ltd.</div>
+                    <div class="date">June 2019 - December 2020</div>
+                    <p>Developed and maintained multiple client projects using JavaScript frameworks. Collaborated with design teams to create responsive web applications. Improved application performance by 40%.</p>
+                </div>
+                <div class="experience-item">
+                    <h3>Junior Web Developer</h3>
+                    <div class="company">StartUp Hub</div>
+                    <div class="date">August 2018 - May 2019</div>
+                    <p>Built frontend components using HTML, CSS, and JavaScript. Worked with REST APIs and database integration. Participated in agile development processes.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Education</h2>
+                <div class="education-item">
+                    <h3>Bachelor of Engineering</h3>
+                    <div class="institution">Bapuji Institute of Engineering and Technology</div>
+                    <div class="date">2023-2027</div>
+                    <p>GPA: 7.4/10 | Major: Computer Science | Minor: Mathematics</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>Frontend</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">HTML5</span>
+                            <span class="skill-tag">CSS3</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Vue.js</span>
+                            <span class="skill-tag">jQuery</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Backend</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">Express</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">Django</span>
+                            <span class="skill-tag">PostgreSQL</span>
+                            <span class="skill-tag">MongoDB</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Tools & Others</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">AWS</span>
+                            <span class="skill-tag">CI/CD</span>
+                            <span class="skill-tag">Agile</span>
+                            <span class="skill-tag">REST API</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bio-data Page -->
+        <div id="biodata" class="page">
+            <h1 style="text-align: center; margin-bottom: 2rem;">Bio-Data</h1>
+            
+            <table class="bio-table">
+                <tr>
+                    <td>Full Name</td>
+                    <td>Suman B C</td>
+                </tr>
+                <tr>
+                    <td>Date of Birth</td>
+                    <td>June 26 2005</td>
+                </tr>
+                <tr>
+                    <td>Gender</td>
+                    <td>Male</td>
+                </tr>
+                <tr>
+                    <td>Nationality</td>
+                    <td>Indian</td>
+                </tr>
+                <tr>
+                    <td>Marital Status</td>
+                    <td>Single</td>
+                </tr>
+                <tr>
+                    <td>Languages</td>
+                    <td>Kannada (Native), English (Intermediate)</td>
+                </tr>
+                <tr>
+                    <td>Address</td>
+                    <td>Davalagiri Badavane Chitradurga ,Karnataka</td>
+                </tr>
+                <tr>
+                    <td>Phone</td>
+                    <td> +91 9113213011</td>
+                </tr>
+                <tr>
+                    <td>Email</td>
+                    <td>sumansumanbc.090@gmail.com</td>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td>LinkedIn</td>
+                    <td>https://www.linkedin.com/in/suman-bc-97482635a</td>
+                </tr>
+                <tr>
+                    <td>GitHub</td>
+                    <td>github.com</td>
+                </tr>
+                <tr>
+                    <td>Hobbies</td>
+                    <td>Coding, Reading Tech Blogs, Photography, Hiking</td>
+                </tr>
+                <tr>
+                    <td>Certifications</td>
+                    <td>AWS Certified Developer, MongoDB Certified Professional</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contact" class="page">
+            <h1 style="text-align: center; margin-bottom: 2rem;">Get In Touch</h1>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <div class="contact-item">
+                        <strong>📧 Email:</strong> sumansumanbc.090@gmail.com
+                    </div>
+                    <div class="contact-item">+91 9113213011
+                        <strong>📱 Phone:</strong>
+                    </div>
+                    <div class="contact-item">
+                        <strong>📍 Location:</strong> Chitradurga, Karnataka
+                    </div>
+                    <div class="contact-item">
+                        <strong>💼 LinkedIn:</strong> https://www.linkedin.com/in/suman-bc-97482635a
+                    </div>
+                    <div class="contact-item">
+                        <strong>🐙 GitHub:</strong> github.com/johndoe
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3>Send Me a Message</h3>
+                    <form id="contactForm">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <input type="text" placeholder="Subject" required>
+                        <textarea placeholder="Your Message" required></textarea>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Navigation functionality
+            $('.nav-link').click(function(e) {
+                e.preventDefault();
+                
+                // Get target page
+                const target = $(this).attr('href').substring(1);
+                
+                // Update active nav link
+                $('.nav-link').removeClass('active');
+                $(this).addClass('active');
+                
+                // Show target page with fade effect
+                $('.page').removeClass('active');
+                $('#' + target).addClass('active');
+                
+                // Smooth scroll to top
+                $('html, body').animate({ scrollTop: 0 }, 400);
+            });
+
+            // Form submission
+            $('#contactForm').submit(function(e) {
+                e.preventDefault();
+                alert('Thank you for your message! I will get back to you soon.');
+                this.reset();
+            });
+
+            // Skill tags hover effect
+            $('.skill-tag').hover(
+                function() {
+                    $(this).css({
+                        'background': '#667eea',
+                        'color': 'white',
+                        'transform': 'scale(1.05)'
+                    });
+                },
+                function() {
+                    $(this).css({
+                        'background': '#f0f0f0',
+                        'color': '#333',
+                        'transform': 'scale(1)'
+                    });
+                }
+            );
+
+            // Add transition to skill tags
+            $('.skill-tag').css('transition', 'all 0.3s');
+        });
+    </script>
+</body>
+</html>
